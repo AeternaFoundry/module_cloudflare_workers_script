@@ -16,6 +16,7 @@ resource "cloudflare_workers_script" "workers_scripts" {
   content_type         = each.value.content_type
   exports              = each.value.exports
   files                = each.value.files
+  force                = each.value.force
   keep_assets          = each.value.keep_assets
   keep_bindings        = each.value.keep_bindings
   limits               = each.value.limits

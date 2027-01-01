@@ -18,6 +18,7 @@ Optional:
     - content_type
     - exports
     - files
+    - force
     - keep_assets
     - keep_bindings
     - limits
@@ -40,6 +41,7 @@ EOT
     }))
     assets = optional(object({
       config = optional(object({
+        base_path          = optional(string)
         headers            = optional(string)
         html_handling      = optional(string)
         not_found_handling = optional(string)
@@ -97,6 +99,7 @@ EOT
         period             = number
       }))
       store_id      = optional(string)
+      stream        = optional(string)
       text          = optional(string)
       tunnel_id     = optional(string)
       type          = string
@@ -126,6 +129,7 @@ EOT
       content_file   = optional(string)
       content_type   = string
     })))
+    force         = optional(bool)
     keep_assets   = optional(bool)
     keep_bindings = optional(set(string))
     limits = optional(object({
@@ -167,6 +171,9 @@ EOT
     observability = optional(object({
       enabled            = bool
       head_sampling_rate = optional(number)
+      issues = optional(object({
+        enabled = optional(bool)
+      }))
       logs = optional(object({
         destinations       = optional(list(string))
         enabled            = bool

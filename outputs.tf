@@ -66,6 +66,10 @@ output "workers_scripts_files" {
   description = "Map of files values across all workers_scripts, keyed the same as var.workers_scripts except keys with no files are omitted"
   value       = { for k, v in cloudflare_workers_script.workers_scripts : k => v.files if v.files != null && length(v.files) > 0 }
 }
+output "workers_scripts_force" {
+  description = "Map of force values across all workers_scripts, keyed the same as var.workers_scripts except keys with no force are omitted"
+  value       = { for k, v in cloudflare_workers_script.workers_scripts : k => v.force if v.force != null }
+}
 output "workers_scripts_handlers" {
   description = "Map of handlers values across all workers_scripts, keyed the same as var.workers_scripts except keys with no handlers are omitted"
   value       = { for k, v in cloudflare_workers_script.workers_scripts : k => v.handlers if v.handlers != null && length(v.handlers) > 0 }
